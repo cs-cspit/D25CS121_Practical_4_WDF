@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Practical 4 - Dynamic Content</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background: #f9f9f9;
+      }
+      h1 {
+        text-align: center;
+        color: #333;
+      }
+
+      /* FAQ Styles */
+      .faq {
+        width: 60%;
+        margin: 20px auto;
+      }
+      .faq-item {
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: white;
+      }
+      .faq-question {
+        padding: 10px;
+        cursor: pointer;
+        background: #0073e6;
+        color: white;
+        border-radius: 8px 8px 0 0;
+      }
+      .faq-answer {
+        display: none;
+        padding: 10px;
+        border-top: 1px solid #ccc;
+      }
+
+      /* Popup Styles */
+      .popup {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 3;
+      }
+      .popup-content {
+        background: white;
+        width: 300px;
+        margin: 15% auto;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+      }
+      .popup-content button {
+        background: #0073e6;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        margin-top: 10px;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      /* Slider Styles */
+      .slider {
+        width: 60%;
+        margin: 40px auto;
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      }
+      .slides {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+      }
+      .slides img {
+        width: 100%;
+        height: 300px; /* Fixed same height */
+        object-fit: cover; /* Crop to fit without stretching */
+        border-radius: 10px;
+      }
+      .slider-buttons {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        transform: translateY(-50%);
+      }
+      .slider-buttons button {
+        background: rgba(0, 0, 0, 0.5);
+        color: white;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Portal Page - Dynamic Content</h1>
+
+    <!-- Collapsible FAQs -->
+    <div class="faq">
+      <div class="faq-item">
+        <div class="faq-question">What is a Portal Page?</div>
+        <div class="faq-answer">
+          A portal page is a website page that provides information and interactive
+          features for users.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What is Dynamic Content?</div>
+        <div class="faq-answer">
+          Dynamic content changes according to user actions such as clicks, input, or
+          navigation.
+        </div>
+      </div>
+    </div>
+
+    <!-- Popup -->
+    <div style="text-align: center">
+      <button onclick="openPopup()">Open Popup</button>
+    </div>
+    <div class="popup" id="popup">
+      <div class="popup-content">
+        <p>This is a popup message!</p>
+        <button onclick="closePopup()">Close</button>
+      </div>
+    </div>
+
+    <!-- Image Slider -->
+    <div class="slider">
+      <div class="slides" id="slides">
+        <img src="images/css.png" alt="Slide 2" />
+        <img src="images/js.png" alt="Slide 3" />
+        <img src="images/angular.png" alt="Slide 4" />
+        <img src="images/nodejs.png" alt="Slide 5" />
+        <img src="images/react.png" alt="Slide 6" />
+      </div>
+      <div class="slider-buttons">
+        <button onclick="prevSlide()">&#10094;</button>
+        <button onclick="nextSlide()">&#10095;</button>
+      </div>
+    </div>
+
+    <script>
+      // FAQ Toggle
+      document.querySelectorAll(".faq-question").forEach((item) => {
+        item.addEventListener("click", () => {
+          let answer = item.nextElementSibling;
+          answer.style.display = answer.style.display === "block" ? "none" : "block";
+        });
+      });
+
+      // Popup
+      function openPopup() {
+        document.getElementById("popup").style.display = "block";
+      }
+      function closePopup() {
+        document.getElementById("popup").style.display = "none";
+      }
+
+      // Slider
+      let index = 0;
+      function showSlide() {
+        const slides = document.getElementById("slides");
+        slides.style.transform = `translateX(${-index * 100}%)`;
+      }
+      function nextSlide() {
+        const totalSlides = document.getElementById("slides").children.length;
+        index = (index + 1) % totalSlides;
+        showSlide();
+      }
+      function prevSlide() {
+        const totalSlides = document.getElementById("slides").children.length;
+        index = (index - 1 + totalSlides) % totalSlides;
+        showSlide();
+      }
+    </script>
+  </body>
+</html>
